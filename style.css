@@ -1,0 +1,292 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  background: radial-gradient(circle at top, #1b1f3b, #05010d);
+  overflow-x: hidden;
+}
+
+/* STAR BACKGROUND */
+.stars {
+  position: fixed;
+  inset: 0;
+  background: url('https://raw.githubusercontent.com/JulianLaval/canvas-particle-network/master/img/stars.png');
+  animation: moveStars 120s linear infinite;
+  z-index: -1;
+}
+
+@keyframes moveStars {
+  from { background-position: 0 0; }
+  to { background-position: -10000px 5000px; }
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+/* PROFILE */
+.profile-wrapper {
+  position: relative;
+  width: 180px;
+  height: 180px;
+}
+
+.profile-img {
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.4s ease;
+}
+
+.profile-glow {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(138,43,226,0.6), transparent 70%);
+  filter: blur(18px);
+  animation: pulseGlow 4s infinite alternate;
+}
+
+@keyframes pulseGlow {
+  from { transform: scale(0.95); opacity: 0.6; }
+  to { transform: scale(1.1); opacity: 1; }
+}
+
+.name {
+  font-size: 3.2rem;
+  font-weight: 700;
+}
+
+.tagline {
+  opacity: 0.8;
+}
+
+/* BUTTON */
+.btn {
+  padding: 12px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.4);
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* SECTION */
+.section {
+  padding: 80px 10%;
+  text-align: center;
+}
+
+/* SKILLS */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.skill-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  border-radius: 18px;
+  padding: 25px;
+  transition: 0.3s;
+}
+
+.skill-card img {
+  width: 60px;
+}
+
+/* PROJECTS */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.project-card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.project-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-info {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 25px;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.project-card:hover .project-info {
+  opacity: 1;
+}
+
+/* CONTACT */
+.contact-card {
+  max-width: 420px;
+  margin: 40px auto 0;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+}
+
+.contact-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.wa-btn, .ig-btn {
+  display: block;
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 30px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.wa-btn {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+}
+
+.ig-btn {
+  background: linear-gradient(135deg, #ff0659, #6800a0);
+}
+
+.wa-btn:hover, .ig-btn:hover {
+  transform: translateY(-4px);
+}
+
+/* FOOTER */
+.footer {
+  padding: 30px;
+  text-align: center;
+  opacity: 0.6;
+}
+
+/* EDUCATION */
+.education-timeline {
+  max-width: 900px;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.education-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 25px;
+  text-align: left;
+  border-left: 5px solid #8a2be2;
+  transition: 0.4s ease;
+}
+
+.education-card:hover {
+  transform: translateX(10px);
+  box-shadow: 0 15px 40px rgba(138,43,226,0.3);
+}
+
+.education-year {
+  display: inline-block;
+  background: linear-gradient(135deg,#8a2be2,#4b0082);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.education-card h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.education-card p {
+  margin: 8px 0;
+  opacity: 0.9;
+}
+
+.education-card span {
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+
+/* EMAIL BUTTON */
+.email-btn{
+  display:block;
+  margin-top:20px;
+  padding:14px;
+  border-radius:30px;
+  text-decoration:none;
+  color:white;
+  font-weight:600;
+  background:linear-gradient(135deg,#4285F4,#34A853);
+  transition:0.3s;
+}
+
+.email-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px rgba(66,133,244,0.4);
+}
+
+/* CONTACT CARD IMPROVEMENT */
+.contact-card{
+  max-width:550px;
+}
+
+.contact-item{
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.contact-item:last-of-type{
+  border-bottom:none;
+}
+
+.label{
+  font-weight:600;
+  color:#bdbdbd;
+}
+
+.value{
+  color:white;
+}
+
+
